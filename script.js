@@ -87,7 +87,7 @@ if (contactDialog && contactOpen && contactForm) {
       "Message:",
       data.get("message") || ""
     ].join("\\n");
-    window.location.href = "mailto:andreabrunoblues@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = contactForm.getAttribute("action") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });const resumeVideos = () => {
   document.querySelectorAll("video[autoplay]").forEach((video) => {
     video.muted = true;
@@ -388,7 +388,7 @@ if (sendEnquiryButton && contactForm) {
       "Message:",
       data.get("message") || ""
     ].join("\n");
-    const mailto = "mailto:andreabrunoblues@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    const mailto = contactForm.getAttribute("action") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     sendEnquiryButton.setAttribute("href", mailto);
     window.location.href = mailto;
   });
